@@ -1,0 +1,15 @@
+export const queryKeys = {
+  profileCore: (uid: string) => ['profileCore', uid] as const,
+  profilePreferences: (uid: string) => ['profilePreferences', uid] as const,
+  gymSetup: (uid: string) => ['gymSetup', uid] as const,
+  gymPatterns: (uid: string) => ['gymPatterns', uid] as const,
+  habitsToday: (uid: string) => ['habitsToday', uid] as const,
+  currentProgram: (uid: string) => ['currentProgram', uid] as const,
+  programMeta: (uid: string) => ['programMeta', uid] as const,
+  todayInsights: (uid: string) => ['todayInsights', uid] as const,
+  recentSessions: (uid: string) => ['recentSessions', uid] as const,
+  activeSession: (uid: string) => ['activeSession', uid] as const,
+  sessionSets: (uid: string, sessionId: string) => ['sessionSets', uid, sessionId] as const,
+  bodyStatus: (uid: string) => ['bodyStatus', uid] as const,
+  preferenceMemory: (uid: string) => ['preferenceMemory', uid] as const,
+}

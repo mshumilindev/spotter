@@ -1,0 +1,11 @@
+import { createContext } from 'react'
+import type { User } from 'firebase/auth'
+
+export type AuthContextValue = {
+  user: User | null
+  isAuthLoading: boolean
+  signInWithGoogle: () => Promise<void>
+  signOutUser: () => Promise<void>
+}
+
+export const AuthContext = createContext<AuthContextValue | null>(null)
