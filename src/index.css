@@ -1,111 +1,87 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --bg-0: #06110f;
+  --bg-1: #081715;
+  --bg-2: #0c1f1c;
+  --surface-0: rgba(9, 24, 22, 0.78);
+  --surface-1: rgba(12, 31, 28, 0.9);
+  --surface-2: rgba(15, 38, 34, 0.96);
+  --text-0: #f3f7f6;
+  --text-1: rgba(243, 247, 246, 0.86);
+  --text-2: rgba(243, 247, 246, 0.6);
+  --accent-primary: #27f2c5;
+  --accent-primary-soft: rgba(39, 242, 197, 0.16);
+  --accent-primary-glow: rgba(39, 242, 197, 0.38);
+  --accent-secondary: #3aa0ff;
+  --accent-secondary-soft: rgba(58, 160, 255, 0.16);
+  --accent-warning: #ff9e3d;
+  --accent-warning-soft: rgba(255, 158, 61, 0.18);
+  --accent-danger: #ff5f6d;
+  --border-subtle: rgba(132, 181, 170, 0.16);
+  --border-strong: rgba(39, 242, 197, 0.45);
+  --bg: var(--bg-0);
+  --surface: var(--surface-1);
+  --surface-strong: var(--surface-2);
+  --input: rgba(3, 10, 9, 0.72);
+  --metric-bg: var(--surface-0);
+  --soft-band: rgba(132, 181, 170, 0.08);
+  --text: var(--text-1);
+  --text-soft: var(--text-2);
+  --text-h: var(--text-0);
+  --border: var(--border-subtle);
+  --accent: var(--accent-primary);
+  --accent-strong: var(--accent-primary);
+  --accent-bg: var(--accent-primary-soft);
+  --accent-border: var(--accent-primary-glow);
+  --danger: var(--accent-danger);
+  --warning: var(--accent-warning);
+  --blue: var(--accent-secondary);
+  --focus: rgba(50, 245, 169, 0.42);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  --sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
+  font: 16px/1.45 var(--sans);
+  letter-spacing: 0;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
 }
 
 body {
+  min-width: 320px;
   margin: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 28%),
+    linear-gradient(135deg, rgba(132, 181, 170, 0.035), transparent 36%),
+    var(--bg);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
+h2,
+h3,
 p {
-  margin: 0;
+  overflow-wrap: anywhere;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+#root {
+  min-height: 100vh;
 }
